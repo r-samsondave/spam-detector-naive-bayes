@@ -127,9 +127,9 @@ class NaiveBayesClassifier:
                         self.vocabulary_size)
 
         if spam_score > not_spam_score:
-            return "Spam"
+            return "spam"
         else:
-            return "Not Spam"
+            return "not_spam"
 
 
 
