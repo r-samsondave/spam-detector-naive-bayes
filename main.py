@@ -33,4 +33,9 @@ for message in x_test:
  model_prediction = model.predict(message)
  y_prediction.append(model_prediction)
 
+# evaluation testing
 accuracy = calculate_accuracy(y_test, y_prediction)
+tp, fn, tn, fp = calculate_confusion_matrix(y_test, y_prediction)
+precision = calculate_precision(tp, fp)
+
+print(precision)
