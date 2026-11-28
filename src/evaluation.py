@@ -1,6 +1,3 @@
-from tkinter.constants import ACTIVE
-
-
 def calculate_accuracy(y_correct_labels, y_prediction):
     count = 0
 
@@ -51,3 +48,13 @@ def calculate_recall(tp, fn):
     recall = tp / (tp + fn)
 
     return recall
+
+
+def calculate_f1(precision, recall):
+
+    if precision + recall == 0:
+        return 0.0
+
+    f1_score = (precision * recall) / (precision + recall) * 2
+
+    return f1_score
