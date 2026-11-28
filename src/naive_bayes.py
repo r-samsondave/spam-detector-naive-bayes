@@ -1,6 +1,9 @@
 from src.preprocessing import preprocessing
 import math
 
+from src.vocabulary import build_vocabulary
+
+
 def count_words_by_class(x_train, y_train):
 
     # dictionary for spam and not_spam
@@ -84,3 +87,50 @@ def calculate_class_log_score(message,
 
 
     return score
+
+
+# Main classifer Class
+
+class NaiveBayesClassifier:
+
+    def fit(self, x_train, y_train):
+        # vocab
+        self.vocabulary = build_vocabulary(x_train)
+        self.vocabulary_size = len(self.vocabulary)
+        # class prior
+        self.spam_prior = calculate_class_prior("spam", y_train)
+        self.not_spam_prior = calculate_class_prior("not_spam", y_train)
+
+        # class words count
+        (
+        self.spam_word_counts,
+        self.total_spam_words,
+        self.not_spam_word_counts,
+        self.total_not_spam_words
+        ) = count_words_by_class(x_train, y_train)
+
+
+        return self
+
+    def predict(self, message):
+        spam_score = calculate_class_log_score(message,
+                        self.spam_prior,
+                        self.spam_word_counts,
+                        self.total_spam_words,
+                        self.vocabulary,
+                        self.vocabulary_size)
+        not_spam_score = calculate_class_log_score(message,
+                        self.not_spam_prior,
+                        self.not_spam_word_counts,
+                        self.total_not_spam_words,
+                        self.vocabulary,
+                        self.vocabulary_size)
+
+        if spam_score > not_spam_score:
+            return "Spam"
+        else:
+            return "Not Spam"
+
+
+
+
