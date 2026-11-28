@@ -43,3 +43,11 @@ def calculate_precision(tp, fp):
 
     return precision
 
+def calculate_recall(tp, fn):
+
+    if tp + fn == 0:
+        return 0.0
+
+    recall = tp / (tp + fn)
+
+    return recall
