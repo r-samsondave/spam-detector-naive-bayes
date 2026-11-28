@@ -2,6 +2,7 @@ from src.data_loader import load_dataset
 from src.data_split import split_data
 from src.vocabulary import build_vocabulary
 from src.naive_bayes import *
+
 documents, labels = load_dataset()
 
 # split the dataset into training and testing sets.
@@ -21,17 +22,12 @@ vocabulary_size = len(vocabulary)
 prior_spam = calculate_class_prior("spam", y_train)
 prior_not_spam = calculate_class_prior("not_spam", y_train)
 
+# created a model
+model = NaiveBayesClassifier()
 
-print(calculate_class_log_score("hey bro pull up, lets smoke",
-                                prior_not_spam,
-                                not_spam_word_counts,
-                                total_not_spam_count,
-                                vocabulary,
-                                vocabulary_size))
+# train model
+model.fit(x_train, y_train)
 
-print(calculate_class_log_score("hey bro pull up, lets smoke",
-                                prior_spam,
-                                spam_word_counts,
-                                total_spam_count,
-                                vocabulary,
-                                vocabulary_size))
+# test prediction
+prediction = model.predict("CONGRATULATIONS FOR PASSING THE BOARD EXAM!")
+print(prediction)
