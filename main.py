@@ -1,7 +1,7 @@
 from src.data_loader import load_dataset
 from src.data_split import split_data
-from src.vocabulary import build_vocabulary
 from src.naive_bayes import *
+from src.evaluation import *
 
 documents, labels = load_dataset()
 
@@ -24,10 +24,13 @@ prior_not_spam = calculate_class_prior("not_spam", y_train)
 
 # created a model
 model = NaiveBayesClassifier()
-
 # train model
 model.fit(x_train, y_train)
 
-# test prediction
-prediction = model.predict("CONGRATULATIONS FOR PASSING THE BOARD EXAM!")
-print(prediction)
+# model prediction to x_test
+y_prediction = []
+for message in x_test:
+ model_prediction = model.predict(message)
+ y_prediction.append(model_prediction)
+
+accuracy = calculate_accuracy(y_test, y_prediction)
