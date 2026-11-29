@@ -43,7 +43,19 @@ f1_score = calculate_f1(precision, recall)
 
 
 # analysis
+def misclassification_analysis(x_test, y_test, y_prediction):
+ for message, label, pred in zip(x_test, y_test, y_prediction):
+  if label != pred:
+   return f"message: {message}, actual: {label}, pred: {pred} "
 
-for message, label, pred in zip(x_test,y_test,y_prediction):
- if label != pred:
-  print(f"message: {message}, actual: {label}, pred: {pred} ")
+
+# check documents containing Â
+def count_symbol(x_train):
+ count = 0
+ for document in x_train:
+   if "Â" in document:
+    count += 1
+
+ return count
+
+print(find_symbol(x_train))
