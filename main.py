@@ -37,5 +37,13 @@ for message in x_test:
 accuracy = calculate_accuracy(y_test, y_prediction)
 tp, fn, tn, fp = calculate_confusion_matrix(y_test, y_prediction)
 precision = calculate_precision(tp, fp)
+recall = calculate_recall(tp, fn)
+f1_score = calculate_f1(precision, recall)
 
-print(precision)
+
+
+# analysis
+
+for message, label, pred in zip(x_test,y_test,y_prediction):
+ if label != pred:
+  print(f"message: {message}, actual: {label}, pred: {pred} ")
