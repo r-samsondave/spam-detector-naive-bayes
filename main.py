@@ -2,6 +2,7 @@ from src.data_loader import load_dataset
 from src.data_split import split_data
 from src.naive_bayes import *
 from src.evaluation import *
+from src.data_analysis import count_symbols
 
 documents, labels = load_dataset()
 
@@ -40,22 +41,7 @@ precision = calculate_precision(tp, fp)
 recall = calculate_recall(tp, fn)
 f1_score = calculate_f1(precision, recall)
 
+# dataset analysis
+count_symbols = count_symbols(x_train)
 
-
-# analysis
-def misclassification_analysis(x_test, y_test, y_prediction):
- for message, label, pred in zip(x_test, y_test, y_prediction):
-  if label != pred:
-   return f"message: {message}, actual: {label}, pred: {pred} "
-
-
-# check documents containing Â
-def count_symbol(x_train):
- count = 0
- for document in x_train:
-   if "Â" in document:
-    count += 1
-
- return count
-
-print(find_symbol(x_train))
+print(count_symbols)
