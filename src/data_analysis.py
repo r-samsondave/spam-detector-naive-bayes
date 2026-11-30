@@ -17,4 +17,12 @@ def count_symbols(documents):
 
     return count
 
+# error analysis
+def find_false_negatives(x_test, y_test, y_prediction):
+    count = 0
+    for message, label, pred in zip(x_test, y_test, y_prediction):
+        if label == "spam" and pred == "not_spam":
+            count += 1
+            print(f"{message}, L: {label}, P: {pred}")
 
+    return count
