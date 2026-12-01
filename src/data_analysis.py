@@ -5,7 +5,7 @@ def misclassification_analysis(x_test, y_test, y_prediction):
             return f"message: {message}, actual: {label}, pred: {pred} "
 
 
-# check documents containing Â
+# check documents containing symbol
 def count_symbols(documents):
     count = 0
     for document in documents:
@@ -19,10 +19,9 @@ def count_symbols(documents):
 
 # error analysis
 def find_false_negatives(x_test, y_test, y_prediction):
-    count = 0
+    false_negative_messages = []
     for message, label, pred in zip(x_test, y_test, y_prediction):
         if label == "spam" and pred == "not_spam":
-            count += 1
-            print(f"{message}, L: {label}, P: {pred}")
+            false_negative_messages.append(message)
 
-    return count
+    return false_negative_messages
