@@ -1,7 +1,7 @@
 import re  # For text processing
 
 
-def preprocessing(document):
+def preprocessing(document, include_bigrams=True):
     # Capture whether the message has ALL CAPS words (3+ letters) before lowercasing
     caps_tokens = ["tok_caps"] if re.search(r"\b[A-Z]{3,}\b", document) else []
 
@@ -12,6 +12,10 @@ def preprocessing(document):
     text = re.sub(r"\b\d{5,}\b", " tok_phone ", text)
 
     cleaned_document = re.sub(r"[^a-zA-Z0-9_\s]", " ", text)
-    tokenized_text = cleaned_document.split() + caps_tokens
+    words = cleaned_document.split()
 
-    return tokenized_text
+    if include_bigrams and len(words) >= 2:
+        bigrams = [f"{words[i]} {words[i + 1]}" for i in range(len(words) - 1)]
+        return words + bigrams + caps_tokens
+
+    return words + caps_tokens
