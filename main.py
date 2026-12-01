@@ -2,26 +2,14 @@ from src.data_loader import load_dataset
 from src.data_split import split_data
 from src.naive_bayes import *
 from src.evaluation import *
-from src.data_analysis import count_symbols
+from src.data_analysis import count_symbols, find_false_negatives
 
 documents, labels = load_dataset()
 
 # split the dataset into training and testing sets.
 x_train, y_train, x_test, y_test = split_data(documents, labels)
 
-# vocabulary using training data
-vocabulary = build_vocabulary(x_train)
-vocabulary_size = len(vocabulary)
 
-# Identifier of count_words
-(spam_word_counts,
- total_spam_count,
- not_spam_word_counts,
- total_not_spam_count) = count_words_by_class(x_train, y_train)
-
-# class_prior for spam and not_spam
-prior_spam = calculate_class_prior("spam", y_train)
-prior_not_spam = calculate_class_prior("not_spam", y_train)
 
 # created a model
 model = NaiveBayesClassifier()
@@ -41,7 +29,7 @@ precision = calculate_precision(tp, fp)
 recall = calculate_recall(tp, fn)
 f1_score = calculate_f1(precision, recall)
 
-# dataset analysis
-count_symbols = count_symbols(x_train)
-
-print(count_symbols)
+print(accuracy)
+print(precision)
+print(recall)
+print(f1_score)
