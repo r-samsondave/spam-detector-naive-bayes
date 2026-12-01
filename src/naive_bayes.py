@@ -4,7 +4,7 @@ import math
 from src.vocabulary import build_vocabulary
 
 
-def count_words_by_class(x_train, y_train):
+def count_words_by_class(x_train, y_train, vocabulary=None):
 
     # dictionary for spam and not_spam
     spam_word_counts = {}
@@ -16,6 +16,8 @@ def count_words_by_class(x_train, y_train):
 
     for document, label in zip(x_train, y_train):
         tokens = preprocessing(document)
+        if vocabulary is not None:
+            tokens = [word for word in tokens if word in vocabulary]
 
         # check if it's spam or not_spam
         if label == "spam":
@@ -46,11 +48,12 @@ def count_words_by_class(x_train, y_train):
 def calculate_likelihood(word,
                          class_word_counts,
                          total_class_word,
-                         vocabulary_size):
+                         vocabulary_size,
+                         alpha=1.0):
 
     word_count = class_word_counts.get(word, 0)
-    smoothed_word_count = word_count + 1
-    smoothed_total_word_count = total_class_word + vocabulary_size
+    smoothed_word_count = word_count + alpha
+    smoothed_total_word_count = total_class_word + (alpha * vocabulary_size)
 
     likelihood = smoothed_word_count / smoothed_total_word_count
 
@@ -71,7 +74,8 @@ def calculate_class_log_score(message,
                         class_word_counts,
                         total_class_words,
                         vocabulary,
-                        vocabulary_size):
+                        vocabulary_size,
+                        alpha=1.0):
 
     tokens = preprocessing(message)
     score = math.log(class_prior)
@@ -81,7 +85,8 @@ def calculate_class_log_score(message,
             word_likelihood = calculate_likelihood(word,
                                      class_word_counts,
                                      total_class_words,
-                                     vocabulary_size)
+                                     vocabulary_size,
+                                     alpha=alpha)
 
             score += math.log(word_likelihood)
 
@@ -93,9 +98,13 @@ def calculate_class_log_score(message,
 
 class NaiveBayesClassifier:
 
+    def __init__(self, alpha=1.0):
+        self.alpha = alpha
+
     def fit(self, x_train, y_train):
         # vocab
         self.vocabulary = build_vocabulary(x_train)
+        self.vocabulary_set = set(self.vocabulary)
         self.vocabulary_size = len(self.vocabulary)
         # class prior
         self.spam_prior = calculate_class_prior("spam", y_train)
@@ -107,7 +116,7 @@ class NaiveBayesClassifier:
         self.total_spam_words,
         self.not_spam_word_counts,
         self.total_not_spam_words
-        ) = count_words_by_class(x_train, y_train)
+        ) = count_words_by_class(x_train, y_train, vocabulary=self.vocabulary_set)
 
 
         return self
@@ -117,14 +126,16 @@ class NaiveBayesClassifier:
                         self.spam_prior,
                         self.spam_word_counts,
                         self.total_spam_words,
-                        self.vocabulary,
-                        self.vocabulary_size)
+                        self.vocabulary_set,
+                        self.vocabulary_size,
+                        alpha=self.alpha)
         not_spam_score = calculate_class_log_score(message,
                         self.not_spam_prior,
                         self.not_spam_word_counts,
                         self.total_not_spam_words,
-                        self.vocabulary,
-                        self.vocabulary_size)
+                        self.vocabulary_set,
+                        self.vocabulary_size,
+                        alpha=self.alpha)
 
         if spam_score > not_spam_score:
             return "spam"
