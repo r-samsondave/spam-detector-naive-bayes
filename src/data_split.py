@@ -3,7 +3,7 @@ import random # for data shuffling
 
 
 def split_data(documents, labels):
-    """Deduplicate messages and perform a stratified 80/20 train/test split."""
+    # Deduplicate messages and perform a stratified 80/20 train/test split.
     x_train = []
     y_train = []
     x_test = []
