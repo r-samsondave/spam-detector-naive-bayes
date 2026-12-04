@@ -14,14 +14,14 @@
                 <li><a href="#model-overview">Model Overview</a></li>
             </ul>
         </nav>
-
-        <h1>Analyze a Message</h1>
-        <p>Paste a message below to check whether it is spam or legitimate.</p>
     </header>
 
     <main>
-        <section id="try-model" aria-labelledby="message-label">
-            <form>
+        <section id="try-model" aria-labelledby="try-model-heading">
+            <h1 id="try-model-heading">Analyze a Message</h1>
+            <p>Paste a message below to check whether it is spam or legitimate.</p>
+
+            <form id="message-form">
                 <label id="message-label" for="message-input">Enter your message (up to 1000 characters):</label>
                 <textarea
                     id="message-input"
@@ -29,15 +29,23 @@
                     rows="8"
                     maxlength="1000"
                     placeholder="Type or paste your message here..."
+                    required
                 ></textarea>
                 <button type="submit">Submit</button>
             </form>
         </section>
 
-        <section aria-labelledby="result-heading">
+        <section id="result-section" aria-labelledby="result-heading">
             <h2 id="result-heading">Prediction Result</h2>
-            <p>RESULTS WILL APPEAR HERE</p>
-            <p>Your classification result will appear after the analysis</p>
+            <h3 id="result-placeholder">RESULTS WILL APPEAR HERE</h3>
+            <p id="result-description">Your classification result will appear after the analysis.</p>
+            <output
+                id="prediction-result"
+                form="message-form"
+                for="message-input"
+                aria-live="polite"
+                aria-atomic="true"
+            ></output>
         </section>
     </main>
 </body>
