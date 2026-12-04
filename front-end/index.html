@@ -7,11 +7,20 @@
 </head>
 <body>
     <header>
-        <h1>Spam Detector</h1>
+        <nav aria-label="Main navigation">
+            <a href="#">Spam Detector</a>
+            <ul>
+                <li><a href="#try-model">Try Model</a></li>
+                <li><a href="#model-overview">Model Overview</a></li>
+            </ul>
+        </nav>
+
+        <h1>Analyze a Message</h1>
+        <p>Paste a message below to check whether it is spam or legitimate.</p>
     </header>
 
     <main>
-        <section aria-labelledby="message-label">
+        <section id="try-model" aria-labelledby="message-label">
             <form>
                 <label id="message-label" for="message-input">Enter your message (up to 1000 characters):</label>
                 <textarea
@@ -23,6 +32,12 @@
                 ></textarea>
                 <button type="submit">Submit</button>
             </form>
+        </section>
+
+        <section aria-labelledby="result-heading">
+            <h2 id="result-heading">Prediction Result</h2>
+            <p>RESULTS WILL APPEAR HERE</p>
+            <p>Your classification result will appear after the analysis</p>
         </section>
     </main>
 </body>
