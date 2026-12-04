@@ -1,4 +1,65 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter/Inter_18pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter/Inter_18pt-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter/Inter_24pt-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter/Inter_18pt-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
+}
+
+#try-model-heading {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+}
+
+h2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+}
+
+h3 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+}
+
+p {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
+
+textarea {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+textarea::placeholder {
+  color: var(--text-placeholder);
 }
