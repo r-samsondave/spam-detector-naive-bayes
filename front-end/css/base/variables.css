@@ -1,0 +1,9 @@
+:root {
+  /* Background */
+  --bg-canvas: #131314;
+
+  /* Text */
+  --text-primary: #e3e3e3;
+  --text-secondary: #c4c7c5;
+  --text-placeholder: #8e918f;
+}
