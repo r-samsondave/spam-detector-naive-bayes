@@ -1,6 +1,7 @@
 :root {
   /* Background */
   --bg-canvas: #131314;
+  --bg-textbox: #1e1f20;
 
   /* Text */
   --text-primary: #e3e3e3;

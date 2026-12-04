@@ -56,7 +56,7 @@ p {
 }
 
 textarea {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-textbox);
   color: var(--text-primary);
 }
 
