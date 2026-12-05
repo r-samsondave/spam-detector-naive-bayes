@@ -6,6 +6,7 @@
     <title>Spam Detector</title>
     <link rel="stylesheet" href="css/base/variables.css">
     <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
     <link rel="stylesheet" href="css/pages/main-page.css">
 </head>
 <body>
@@ -13,7 +14,7 @@
         <nav aria-label="Main navigation">
             <a href="#">Spam Detector</a>
             <ul>
-                <li><a href="#try-model">Try Model</a></li>
+                <li><a href="#try-model" aria-current="page">Try Model</a></li>
                 <li><a href="#model-overview">Model Overview</a></li>
             </ul>
         </nav>
@@ -25,13 +26,13 @@
             <p>Paste a message below to check whether it is spam or legitimate.</p>
 
             <form id="message-form">
-                <label id="message-label" for="message-input">Enter your message (up to 1000 characters):</label>
+                <label id="message-label" class="visually-hidden" for="message-input">Enter your message (up to 1000 characters):</label>
                 <textarea
                     id="message-input"
                     name="message"
                     rows="8"
                     maxlength="1000"
-                    placeholder="Type or paste your message here..."
+                    placeholder="Enter your message (up to 1000 characters)"
                     required
                 ></textarea>
                 <button type="submit">Submit</button>

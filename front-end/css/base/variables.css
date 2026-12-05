@@ -7,4 +7,15 @@
   --text-primary: #e3e3e3;
   --text-secondary: #c4c7c5;
   --text-placeholder: #8e918f;
+
+  /* Accent / Button */
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-primary-active: #1e40af;
+  --text-on-accent: #ffffff;
+
+  /* Navigation */
+  --nav-active-bg: #1e2633;
+  --nav-active-bg-hover: #252f3f;
+  --nav-active-text: #8ab4f8;
 }

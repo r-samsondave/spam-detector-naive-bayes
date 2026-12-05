@@ -31,16 +31,31 @@ header nav ul {
 }
 
 header nav ul a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
   font-weight: 400;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 header nav ul a:hover {
   color: var(--text-primary);
+}
+
+header nav ul a[aria-current="page"] {
+  background-color: var(--nav-active-bg);
+  color: var(--nav-active-text);
+  font-weight: 500;
+}
+
+header nav ul a[aria-current="page"]:hover {
+  background-color: var(--nav-active-bg-hover);
+  color: var(--nav-active-text);
 }
 
 header nav a:focus-visible {
