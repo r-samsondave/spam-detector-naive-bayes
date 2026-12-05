@@ -9,7 +9,7 @@ button {
   background-color: var(--accent-primary);
   color: var(--text-on-accent);
   font-family: "Inter", sans-serif;
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease;

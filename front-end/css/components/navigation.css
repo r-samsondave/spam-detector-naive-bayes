@@ -15,7 +15,7 @@ header nav {
 
 header nav > a {
   font-family: "Inter", sans-serif;
-  font-size: 1.125rem;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-primary);
   text-decoration: none;
@@ -36,7 +36,7 @@ header nav ul a {
   border: none;
   border-radius: 8px;
   font-family: "Inter", sans-serif;
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 400;
   color: var(--text-secondary);
   text-decoration: none;
