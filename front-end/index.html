@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spam Detector</title>
-    <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/components/navigation.css">
     <link rel="stylesheet" href="css/components/buttons.css">
     <link rel="stylesheet" href="css/components/cards.css">
@@ -16,8 +16,8 @@
         <nav aria-label="Main navigation">
             <a class="brand" href="#">Spam Detector</a>
             <ul>
-                <li><a href="#try-model" aria-current="page">Try Model</a></li>
-                <li><a href="#model-overview">Model Overview</a></li>
+                <li><a href="index.html" aria-current="page">Try Model</a></li>
+                <li><a href="model-performance.html">Model Overview</a></li>
             </ul>
         </nav>
     </header>
@@ -74,11 +74,7 @@
                     <div class="result-body">
                         <div id="result-idle" class="result-empty">
                             <div class="result-icon" aria-hidden="true">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                                    <path d="M9 10h6"></path>
-                                    <path d="M9 14h3"></path>
-                                </svg>
+                                <img src="assets/icon/message-result.svg" alt="" width="24" height="24">
                             </div>
                             <h3 id="result-placeholder">Waiting for a message</h3>
                             <p id="result-description">Enter a message on the left and select Analyze to view the classification result.</p>
