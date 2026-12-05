@@ -1,21 +1,58 @@
 :root {
-  /* Background */
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Background & Surface */
   --bg-canvas: #131314;
-  --bg-textbox: #1e1f20;
+  --bg-surface: #1e1f20;
+  --bg-input: #141517;
+  --bg-surface-subtle: #18191b;
+
+  /* Borders */
+  --border-subtle: rgba(227, 227, 227, 0.12);
+  --border-control: rgba(227, 227, 227, 0.22);
+  --border-control-hover: rgba(227, 227, 227, 0.36);
 
   /* Text */
   --text-primary: #e3e3e3;
   --text-secondary: #c4c7c5;
+  --text-muted: #9aa0a6;
   --text-placeholder: #8e918f;
 
-  /* Accent / Button */
+  /* Primary Action & Focus */
   --accent-primary: #2563eb;
   --accent-primary-hover: #1d4ed8;
   --accent-primary-active: #1e40af;
   --text-on-accent: #ffffff;
+  --focus-ring: #8ab4f8;
 
   /* Navigation */
   --nav-active-bg: #1e2633;
   --nav-active-bg-hover: #252f3f;
   --nav-active-text: #8ab4f8;
+
+  /* Semantic Status */
+  --status-success-bg: rgba(52, 211, 153, 0.14);
+  --status-success-text: #6ee7b7;
+  --status-warning-bg: rgba(251, 191, 36, 0.14);
+  --status-warning-text: #fcd34d;
+  --status-error-bg: rgba(248, 113, 113, 0.14);
+  --status-error-text: #fca5a5;
+
+  /* Layout & Spacing (4px / 8px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --container-max: 1120px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }

@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spam Detector</title>
+    <link rel="stylesheet" href="css/base/reset.css">
     <link rel="stylesheet" href="css/base/variables.css">
     <link rel="stylesheet" href="css/components/navigation.css">
     <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/cards.css">
     <link rel="stylesheet" href="css/pages/main-page.css">
 </head>
 <body>
     <header>
         <nav aria-label="Main navigation">
-            <a href="#">Spam Detector</a>
+            <a class="brand" href="#">Spam Detector</a>
             <ul>
                 <li><a href="#try-model" aria-current="page">Try Model</a></li>
                 <li><a href="#model-overview">Model Overview</a></li>
@@ -22,8 +24,10 @@
 
     <main>
         <section id="try-model" aria-labelledby="try-model-heading">
-            <h1 id="try-model-heading">Is this message a spam?</h1>
-            <p>Paste a text, email or SMS and the model tells you whether it is a spam or legitimate.</p>
+            <div class="intro">
+                <h1 id="try-model-heading">Is this message spam?</h1>
+                <p class="intro-copy">Paste an SMS, email, or text message to check whether the Naive Bayes model classifies it as Spam or Ham.</p>
+            </div>
 
             <dl class="model-stats" aria-label="Model summary">
                 <div class="stat-item">
@@ -40,31 +44,56 @@
                 </div>
             </dl>
 
-            <form id="message-form">
-                <label id="message-label" class="visually-hidden" for="message-input">Enter your message (up to 1000 characters):</label>
-                <textarea
-                    id="message-input"
-                    name="message"
-                    rows="8"
-                    maxlength="1000"
-                    placeholder="Enter your message (up to 1000 characters)"
-                    required
-                ></textarea>
-                <button type="submit">Analyze</button>
-            </form>
-        </section>
+            <div class="analyzer-workspace">
+                <form id="message-form" class="panel input-panel">
+                    <div class="panel-header">
+                        <label id="message-label" class="panel-title" for="message-input">Your message</label>
+                        <span id="message-hint" class="panel-meta">Max 1,000 characters</span>
+                    </div>
 
-        <section id="result-section" aria-labelledby="result-heading">
-            <h2 id="result-heading">Prediction Result</h2>
-            <h3 id="result-placeholder">RESULTS WILL APPEAR HERE</h3>
-            <p id="result-description">Your classification result will appear after the analysis.</p>
-            <output
-                id="prediction-result"
-                form="message-form"
-                for="message-input"
-                aria-live="polite"
-                aria-atomic="true"
-            ></output>
+                    <textarea
+                        id="message-input"
+                        name="message"
+                        rows="9"
+                        maxlength="1000"
+                        placeholder="Paste or type a message to check..."
+                        aria-describedby="message-hint"
+                        required
+                    ></textarea>
+
+                    <div class="form-actions">
+                        <button type="submit">Analyze</button>
+                    </div>
+                </form>
+
+                <section id="result-section" class="panel result-panel" aria-labelledby="result-heading">
+                    <div class="panel-header">
+                        <h2 id="result-heading" class="panel-title">Prediction Result</h2>
+                    </div>
+
+                    <div class="result-body">
+                        <div id="result-idle" class="result-empty">
+                            <div class="result-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    <path d="M9 10h6"></path>
+                                    <path d="M9 14h3"></path>
+                                </svg>
+                            </div>
+                            <h3 id="result-placeholder">Waiting for a message</h3>
+                            <p id="result-description">Enter a message on the left and select Analyze to view the classification result.</p>
+                        </div>
+
+                        <output
+                            id="prediction-result"
+                            form="message-form"
+                            for="message-input"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></output>
+                    </div>
+                </section>
+            </div>
         </section>
     </main>
 </body>

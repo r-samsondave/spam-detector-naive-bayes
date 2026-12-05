@@ -1,5 +1,6 @@
 header {
   background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 header nav {
@@ -7,16 +8,17 @@ header nav {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 24px 32px 16px;
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
 }
 
-header nav > a {
-  font-family: "Inter", sans-serif;
+header nav .brand {
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   text-decoration: none;
 }
@@ -27,17 +29,18 @@ header nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 24px;
+  gap: var(--space-3);
 }
 
 header nav ul a {
-  display: inline-block;
-  padding: 8px 14px;
-  border: none;
-  border-radius: 8px;
-  font-family: "Inter", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -50,7 +53,6 @@ header nav ul a:hover {
 header nav ul a[aria-current="page"] {
   background-color: var(--nav-active-bg);
   color: var(--nav-active-text);
-  font-weight: 500;
 }
 
 header nav ul a[aria-current="page"]:hover {
@@ -59,9 +61,15 @@ header nav ul a[aria-current="page"]:hover {
 }
 
 header nav a:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 640px) {
+  header nav {
+    padding: var(--space-4);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
