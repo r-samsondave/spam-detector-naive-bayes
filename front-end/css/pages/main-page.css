@@ -42,15 +42,52 @@ main {
 
 #try-model-heading {
   font-family: "Inter", sans-serif;
+  font-size: 48px;
   font-weight: 900;
+  line-height: 1.15;
   text-align: center;
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 
 #try-model > p {
   text-align: center;
   color: var(--text-secondary);
-  margin: 0 0 32px;
+  margin: 0 0 24px;
+}
+
+.model-stats {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  max-width: 680px;
+  margin: 0 auto 32px;
+  padding: 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.stat-item dd {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.stat-item dt {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
 }
 
 h2 {
@@ -98,7 +135,7 @@ textarea {
   background-color: var(--bg-textbox);
   color: var(--text-primary);
   font-family: "Inter", sans-serif;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.5;
   resize: none;
 }

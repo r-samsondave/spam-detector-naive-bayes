@@ -22,8 +22,23 @@
 
     <main>
         <section id="try-model" aria-labelledby="try-model-heading">
-            <h1 id="try-model-heading">Analyze a Message</h1>
-            <p>Paste a message below to check whether it is spam or legitimate.</p>
+            <h1 id="try-model-heading">Is this message a spam?</h1>
+            <p>Paste a text, email or SMS and the model tells you whether it is a spam or legitimate.</p>
+
+            <dl class="model-stats" aria-label="Model summary">
+                <div class="stat-item">
+                    <dt>Accuracy</dt>
+                    <dd>98.94%</dd>
+                </div>
+                <div class="stat-item">
+                    <dt>Messages trained on</dt>
+                    <dd>4,127</dd>
+                </div>
+                <div class="stat-item">
+                    <dt>Model</dt>
+                    <dd>Naive Bayes</dd>
+                </div>
+            </dl>
 
             <form id="message-form">
                 <label id="message-label" class="visually-hidden" for="message-input">Enter your message (up to 1000 characters):</label>
@@ -35,7 +50,7 @@
                     placeholder="Enter your message (up to 1000 characters)"
                     required
                 ></textarea>
-                <button type="submit">Submit</button>
+                <button type="submit">Analyze</button>
             </form>
         </section>
 
