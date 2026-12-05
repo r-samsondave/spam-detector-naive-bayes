@@ -12,9 +12,8 @@ header nav {
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-4);
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-6);
+  width: 100%;
+  padding: var(--space-4) var(--space-12);
 }
 
 header nav .brand {
@@ -33,14 +32,14 @@ header nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 header nav ul a {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: var(--space-2) 14px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-size: 15px;
